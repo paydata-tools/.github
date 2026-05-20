@@ -1,0 +1,6 @@
+# Normalize all text files to LF in the repo. Working tree gets the platform-
+# native ending on checkout (CRLF on Windows, LF on macOS/Linux). Suppresses
+# the "LF will be replaced by CRLF" warning on Windows clients and keeps the
+# repo bytes consistent regardless of who's cloning it.
+
+* text=auto eol=lf

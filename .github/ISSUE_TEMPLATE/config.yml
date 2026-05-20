@@ -1,0 +1,17 @@
+# Disable blank issues — every report goes through a template so we triage faster.
+blank_issues_enabled: false
+
+# Contact links surface above the template chooser. Order matters: forum first
+# (deflects most non-bug questions), then the email channels for security/legal.
+contact_links:
+  - name: ◎ Forum discussion (recommended for most questions)
+    url: https://ckuro.art/forum
+    about: General questions, "should I do this?", troubleshooting with other paydata users. A dedicated Paydata category is in the works; until then use General or Technical Support.
+
+  - name: ◌ Security, legal, or vendor matters (private)
+    url: mailto:kuroninja@ckuro.cc?subject=PAYDATA%20%E2%80%94%20%3Crepo-name%3E
+    about: For vulnerability disclosure, vendor concerns, or legal notices. Please don't open a public issue for these. We aim to acknowledge within 72 hours.
+
+  - name: ◆ Right-to-repair resources
+    url: https://fulu.org
+    about: The FULU Foundation tracks lawsuits, lobbies for §1201 exemptions, and funds defensive lawyers. For broader right-to-repair questions, start there or at the EFF.

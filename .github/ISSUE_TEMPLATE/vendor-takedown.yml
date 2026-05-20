@@ -1,0 +1,123 @@
+name: "◌ Vendor takedown request"
+description: "Public route for vendor takedown notices (DMCA, trademark, contract). Email is strongly preferred — see SECURITY.md."
+title: "[takedown] "
+labels: ["takedown", "legal-review-required"]
+assignees: []
+body:
+  - type: markdown
+    attributes:
+      value: |
+        > **Email is the preferred channel.** Send takedown notices to `kuroninja@ckuro.cc` with subject `PAYDATA — <repo-name>`. We acknowledge within 72 hours. This public form exists for vendors whose legal process requires a public route — but a public issue means the notice and our response become part of the project's public record. Many vendors prefer email for that reason.
+        >
+        > Submitting this form does not waive any rights, claims, or defenses on either side. Our takedown process is described in `SECURITY.md` and on `ckuro.art/dmca`.
+
+  - type: input
+    id: vendor-name
+    attributes:
+      label: Vendor or claimant name
+      description: The legal entity asserting the claim (company name, full legal entity).
+      placeholder: e.g. Acme Industries, Inc.
+    validations:
+      required: true
+
+  - type: input
+    id: contact-name
+    attributes:
+      label: Authorized contact name
+      description: Full name of the person submitting this notice.
+    validations:
+      required: true
+
+  - type: input
+    id: contact-role
+    attributes:
+      label: Contact role / title
+      description: e.g. "General Counsel", "Outside counsel — Smith & Co.", "Compliance Officer".
+    validations:
+      required: true
+
+  - type: input
+    id: contact-email
+    attributes:
+      label: Contact email
+      description: A monitored address. We will respond here.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: claim-type
+    attributes:
+      label: Claim type
+      options:
+        - DMCA §512 (copyright)
+        - DMCA §1201 (anti-circumvention)
+        - Trademark
+        - Contract / Terms of Service
+        - Other (explain in "Basis" below)
+    validations:
+      required: true
+
+  - type: input
+    id: target-repo
+    attributes:
+      label: Specific paydata-tools repo
+      description: e.g. `paydata-tools/bambu-orcaslicer-rescue`. One repo per notice — file separately for separate repos.
+    validations:
+      required: true
+
+  - type: textarea
+    id: target-content
+    attributes:
+      label: Specific URL(s) or file path(s) being challenged
+      description: One per line. Be specific — "the whole repo" is not actionable; we need URLs or paths.
+      placeholder: |
+        https://github.com/paydata-tools/<repo>/blob/main/path/to/file
+        https://<r2-domain>/paydata/<slug>/<version>/<file>
+    validations:
+      required: true
+
+  - type: textarea
+    id: basis
+    attributes:
+      label: Basis for the claim
+      description: Plain language. What right is being asserted, on what works, and on what factual basis. Reference any registrations, contracts, or precedent if relevant.
+    validations:
+      required: true
+
+  - type: textarea
+    id: remedy
+    attributes:
+      label: Remedy requested
+      description: e.g. "Remove file X." "Cease distributing binary Y." "Add the following disclaimer." Be specific.
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: good-faith
+    attributes:
+      label: Good-faith statement
+      options:
+        - label: I have a good-faith belief that the use described above is not authorized by the rights-holder, its agent, or the law.
+          required: true
+
+  - type: checkboxes
+    id: accuracy
+    attributes:
+      label: Statement under penalty of perjury
+      options:
+        - label: The information in this notice is accurate, and I am authorized to act on behalf of the rights-holder of the right alleged to be infringed (or assert this claim in my own capacity, where applicable).
+          required: true
+
+  - type: checkboxes
+    id: public-record
+    attributes:
+      label: Acknowledgment that this is the public route
+      options:
+        - label: I understand that this notice and any response will appear publicly on this repository's issue tracker. If I wanted a private channel, I would have used the email address in SECURITY.md.
+          required: true
+
+  - type: textarea
+    id: anything-else
+    attributes:
+      label: Anything else?
+      description: Optional. Counter-context, escalation contacts, deadlines, or anything that helps us respond appropriately.
